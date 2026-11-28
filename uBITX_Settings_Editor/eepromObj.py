@@ -1039,7 +1039,6 @@ class eepromObj:
                 value.text = MAIN_MENU_SELECT[0]
             # value.text = MAIN_MENU_SELECT[(self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation))]
 
-
         def CW_DISPLAY_FREQ(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
 
             shiftDisplay = (self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation) >>7) & 0x01
