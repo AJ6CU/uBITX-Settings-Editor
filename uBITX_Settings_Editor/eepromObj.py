@@ -1032,7 +1032,12 @@ class eepromObj:
             value.text = BOOL_SELECT[(self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation) >> 7) & 0x01]
 
         def MAIN_SCREEN_FORMAT(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
-            value.text = MAIN_MENU_SELECT[(self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation))]
+            temp = self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)
+            if 0<= temp <=1:
+                value.text = MAIN_MENU_SELECT[temp]
+            else:
+                value.text = MAIN_MENU_SELECT[0]
+            # value.text = MAIN_MENU_SELECT[(self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation))]
 
         def CW_DISPLAY_FREQ(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
 
