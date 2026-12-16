@@ -147,7 +147,9 @@ class SettingsNotebook(SettingsnotebookWidget):
         "NOTHIGHER":"must be higher than {:,}, prior value restored",
         "STRINGTOOLONG": "longer than {} characters, prior value restored",
         "NOTVALIDTUNINGSTEP": "Left most two digits of any tuning step must be {:,} to {:,}, prior value restored",
-        "TOOMANYCWCHARS": "Required {:,} bytes for CW Message but ony {:,} available, prior message restored"
+        "TOOMANYCWCHARS": "Required {:,} bytes for CW Message but ony {:,} available, prior message restored",
+        # FIX (2026-12-16): see kHzFormatOK
+        "BADKHZ": "{} is not a kHz value like 21.450 or 21450 (the dot separates thousands), prior value restored"
     }
 
     priorValues={}
@@ -184,6 +186,16 @@ class SettingsNotebook(SettingsnotebookWidget):
     ##############################
     #  Validation helper functions
     ##############################
+
+    @staticmethod
+    def kHzFormatOK(x):
+        """
+        FIX (2026-12-16): A BAND EDGE IN kHz, WRITTEN 21.450 OR 21450. The dot
+        is a thousands separator -- the value is read back that way, and
+        writing strips it -- so "21.45" would be stored as 2145 kHz, ten times
+        too low. Digits, optionally grouped in threes after the first group.
+        """
+        return re.fullmatch(r"\s*(\d+|\d{1,3}(\.\d{3})+)\s*", str(x)) is not None
 
     def getNumber (self,x):
         valueToTest = int(x.translate({ord(c): None for c in"-.,+"}))       #   eliminate periods, commas, and leading sign
@@ -791,7 +803,11 @@ class SettingsNotebook(SettingsnotebookWidget):
         if (v_condition == "focusin"):
             self.priorValues["HAM_BAND_"+bandName+"_START"] = p_entry_value
         elif (v_condition == "focusout"):
-            if (self.getNumber(p_entry_value) == '0') | (self.validateFREQKHZ(p_entry_value, 'HIGH', str(SettingsNotebook.FREQKHZ['HIGH']))):
+            if str(p_entry_value).strip() == "":         # an unused band (Region 1 sets band 10 empty)
+                return True
+            if not self.kHzFormatOK(p_entry_value):     # FIX (2026-12-16)
+                SettingsNotebook.validationErrorMsg = SettingsNotebook.error_Msgs["BADKHZ"].format(p_entry_value)
+            elif (self.getNumber(p_entry_value) == '0') | (self.validateFREQKHZ(p_entry_value, 'HIGH', str(SettingsNotebook.FREQKHZ['HIGH']))):
                 return True
 
             # if we reach this point, there is an error...
@@ -804,7 +820,11 @@ class SettingsNotebook(SettingsnotebookWidget):
         if (v_condition == "focusin"):
             self.priorValues["HAM_BAND_"+bandName+"_END"] = p_entry_value
         elif (v_condition == "focusout"):
-            if (self.getNumber(p_entry_value) == '0') | (self.validateFREQKHZ(p_entry_value, 'LOW', getattr(self, "HAM_BAND_"+bandName+"_START").get())):
+            if str(p_entry_value).strip() == "":         # an unused band (Region 1 sets band 10 empty)
+                return True
+            if not self.kHzFormatOK(p_entry_value):     # FIX (2026-12-16)
+                SettingsNotebook.validationErrorMsg = SettingsNotebook.error_Msgs["BADKHZ"].format(p_entry_value)
+            elif (self.getNumber(p_entry_value) == '0') | (self.validateFREQKHZ(p_entry_value, 'LOW', getattr(self, "HAM_BAND_"+bandName+"_START").get())):
                 return True
 
             # if we reach this point, there is an error...
@@ -1295,7 +1315,7 @@ class SettingsNotebook(SettingsnotebookWidget):
         self.HAM_BAND_RANGE7_START.set("21.000")
         self.HAM_BAND_RANGE7_END.set("21.450")
 
-        self.HAM_BAND_RANGE8_START.set("24.850")
+        self.HAM_BAND_RANGE8_START.set("24.890")   # FIX (2026-12-16): 12 m starts at 24.890, not 24.850
         self.HAM_BAND_RANGE8_END.set("24.990")
 
         self.HAM_BAND_RANGE9_START.set("28.000")
@@ -1331,9 +1351,13 @@ class SettingsNotebook(SettingsnotebookWidget):
         self.HAM_BAND_RANGE7_END.set("18.168")
 
         self.HAM_BAND_RANGE8_START.set("21.000")
-        self.HAM_BAND_RANGE8_END.set(21.450)
+        # FIX (2026-12-16): a STRING, like every other value here. The number
+        # 21.450 showed as "21.45", and writing strips the dot, so 15 m went
+        # into the radio ending at 2145 kHz (read back as 2.145) -- an empty
+        # band; with the radio's transmit lock on, 15 m could not transmit.
+        self.HAM_BAND_RANGE8_END.set("21.450")
 
-        self.HAM_BAND_RANGE9_START.set("24.850")
+        self.HAM_BAND_RANGE9_START.set("24.890")   # FIX (2026-12-16): 12 m starts at 24.890, not 24.850
         self.HAM_BAND_RANGE9_END.set("24.990")
 
         self.HAM_BAND_RANGE10_START.set("28.000")
@@ -1367,7 +1391,7 @@ class SettingsNotebook(SettingsnotebookWidget):
         self.HAM_BAND_RANGE8_START.set("21.000")
         self.HAM_BAND_RANGE8_END.set("21.450")
 
-        self.HAM_BAND_RANGE9_START.set("24.850")
+        self.HAM_BAND_RANGE9_START.set("24.890")   # FIX (2026-12-16): 12 m starts at 24.890, not 24.850
         self.HAM_BAND_RANGE9_END.set("24.990")
 
         self.HAM_BAND_RANGE10_START.set("28.000")
