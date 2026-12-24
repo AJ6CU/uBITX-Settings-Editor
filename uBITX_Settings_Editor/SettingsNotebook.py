@@ -169,8 +169,13 @@ class SettingsNotebook(SettingsnotebookWidget):
     TUNING_STEPS_BOUNDS = {'LOW':1, 'HIGH': 60}
     CW_SIDETONE_BOUNDS = {'LOW':100, 'HIGH': 2000}
     CW_SPEED_WPM_BOUNDS = {'LOW':1, 'HIGH': 250}
-    CW_START_MS_BOUNDS = {'LOW':0, 'HIGH': 5000}
-    CW_DELAY_MS_BOUNDS = {'LOW':0, 'HIGH': 10000}
+    # FIX (2026-12-24): what the radio can keep. Both are one byte in EEPROM:
+    # the start delay in 2 ms units (0-510, 500 as uBITX CEC Desktop allows),
+    # the delay back to RX in 10 ms units -- and KD8CEC, as it boots, puts
+    # 600 ms in place of anything under 10 or over 2500 ms
+    # (cwDelayTime < 1 || > 250). 0 was written, then read back as 600 (Mark).
+    CW_START_MS_BOUNDS = {'LOW':0, 'HIGH': 500}
+    CW_DELAY_MS_BOUNDS = {'LOW':10, 'HIGH': 2500}
 
     USER_CALLSIGN_BOUNDS = {'HIGH':18 }
     HAM_BAND_COUNT_BOUNDS = {'LOW':0, 'HIGH':10}
