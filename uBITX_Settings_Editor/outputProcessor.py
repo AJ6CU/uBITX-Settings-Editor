@@ -108,6 +108,7 @@ class OutputProcessor(Processor):
 
             if (cntWritten > 0):
                 self.log.println("timestamp", "***Settings Successfully Written to uBITX***\n")
+                self.hold_for_flash_save()          # FIX (2026-12-26)
             else:
                 self.log.println("timestamp", "***No Changes to Settings. Nothing written to uBTIX***\n")
 
@@ -117,6 +118,43 @@ class OutputProcessor(Processor):
 
             # self.reset_uBITX_Button_WIDGET.configure(state="normal")
             # self.reset_uBITX_Button_WIDGET.pack()
+
+    # FIX (2026-12-26): WAIT FOR THE RADIO TO SAVE. KD8CEC 2.0 on the Pico keeps
+    # its settings in flash: the writes go into a copy in RAM, and the firmware
+    # saves that to flash 2 s after the last one (so a restore of hundreds of
+    # single-byte writes is one flash write). Power cut before then, and the
+    # last changes are lost. So after a write the buttons that talk to the
+    # radio stay off for FLASH_SAVE_WAIT_MS, and the log says not to switch the
+    # radio off until it says it is safe. On a Nano (EEPROM written at once) the
+    # wait does no harm. A restart from here is fine at any time: the firmware
+    # saves before it restarts.
+    FLASH_SAVE_WAIT_MS = 3000
+
+    def hold_for_flash_save(self):
+        buttons = [self.actionButton, self.reset_uBITX_Button_WIDGET,
+                   getattr(self.readerObj, "actionButton", None)]
+        held = []
+        for button in buttons:
+            if button is None:
+                continue
+            try:
+                was_on = not button.instate(["disabled"])
+                button.configure(state="disabled")
+                held.append((button, was_on))
+            except Exception:
+                pass
+        self.log.printerror("timestamp", "Waiting for the radio to save the settings. "
+                                         "Don't switch it off or unplug it yet.")
+
+        def saved():
+            for button, was_on in held:
+                if was_on:
+                    try:
+                        button.configure(state="normal")
+                    except Exception:
+                        pass
+            self.log.println("timestamp", "Settings saved in the radio. It's safe to switch it off.\n")
+        self.after(self.FLASH_SAVE_WAIT_MS, saved)
 
     def on_ComPort_state_change (self, newState):
         self.actionButton.configure (state=newState)
