@@ -1742,4 +1742,47 @@ GENERAL UX
 		<tooltip></tooltip>
 	</SETTING>
 
+	<!-- FIX (2026-12-26): KD8CEC 2.0's auxiliary display (the status TFT) and its pins -->
+	<SETTING NAME="EXT_AUX_DISPLAY">
+		<label>Auxiliary display beside the main one</label>
+		<value></value>
+		<tooltip></tooltip>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_CS">
+		<label>Status TFT: chip select pin</label>
+		<value></value>
+		<tooltip></tooltip>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_DC">
+		<label>Status TFT: data/command pin</label>
+		<value></value>
+		<tooltip></tooltip>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_SCK">
+		<label>Status TFT: SPI clock pin</label>
+		<value></value>
+		<tooltip></tooltip>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_MOSI">
+		<label>Status TFT: SPI MOSI pin</label>
+		<value></value>
+		<tooltip></tooltip>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_MISO">
+		<label>Status TFT: SPI MISO pin</label>
+		<value></value>
+		<tooltip></tooltip>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_TOUCH_CS">
+		<label>Status TFT: touch chip select pin (held high)</label>
+		<value></value>
+		<tooltip></tooltip>
+	</SETTING>
+
 </data>

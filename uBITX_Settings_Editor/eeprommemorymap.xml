@@ -1977,4 +1977,55 @@ GENERAL UX
 		<displayFormat>chr</displayFormat>
 		<SPECIAL_PROCESSING>no</SPECIAL_PROCESSING>
 	</SETTING>
+
+	<!-- FIX (2026-12-26): KD8CEC 2.0's auxiliary display (the status TFT) and its pins -->
+	<SETTING NAME="EXT_AUX_DISPLAY">
+		<EEPROMStart>1150</EEPROMStart>
+		<sizeInBytes>1</sizeInBytes>
+		<displayFormat>int</displayFormat>
+		<SPECIAL_PROCESSING>no</SPECIAL_PROCESSING>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_CS">
+		<EEPROMStart>1151</EEPROMStart>
+		<sizeInBytes>5</sizeInBytes>
+		<displayFormat>chr</displayFormat>
+		<SPECIAL_PROCESSING>no</SPECIAL_PROCESSING>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_DC">
+		<EEPROMStart>1156</EEPROMStart>
+		<sizeInBytes>5</sizeInBytes>
+		<displayFormat>chr</displayFormat>
+		<SPECIAL_PROCESSING>no</SPECIAL_PROCESSING>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_SCK">
+		<EEPROMStart>1161</EEPROMStart>
+		<sizeInBytes>5</sizeInBytes>
+		<displayFormat>chr</displayFormat>
+		<SPECIAL_PROCESSING>no</SPECIAL_PROCESSING>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_MOSI">
+		<EEPROMStart>1166</EEPROMStart>
+		<sizeInBytes>5</sizeInBytes>
+		<displayFormat>chr</displayFormat>
+		<SPECIAL_PROCESSING>no</SPECIAL_PROCESSING>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_MISO">
+		<EEPROMStart>1171</EEPROMStart>
+		<sizeInBytes>5</sizeInBytes>
+		<displayFormat>chr</displayFormat>
+		<SPECIAL_PROCESSING>no</SPECIAL_PROCESSING>
+	</SETTING>
+
+	<SETTING NAME="EXT_TFT_TOUCH_CS">
+		<EEPROMStart>1176</EEPROMStart>
+		<sizeInBytes>5</sizeInBytes>
+		<displayFormat>chr</displayFormat>
+		<SPECIAL_PROCESSING>no</SPECIAL_PROCESSING>
+	</SETTING>
+
 </data>

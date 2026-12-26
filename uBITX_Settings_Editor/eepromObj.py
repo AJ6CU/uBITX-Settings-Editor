@@ -1347,7 +1347,8 @@ class eepromObj:
 
         def EXT_SMETER_SELECTION(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
             if getEEPROM_SIZE () == MAXEEPROMSIZE:
-                value.text = EXT_SMETER_SELECTION_SELECT[self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)]
+                index = self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)
+                value.text = EXT_SMETER_SELECTION_SELECT[index if index < len(EXT_SMETER_SELECTION_SELECT) else 0]
             else:
                 value.text = "N/A"
 
@@ -1458,6 +1459,40 @@ class eepromObj:
                 value.text = self.get_string_FromEEPROM (EEPROMBuffer, memLocation,6)
             else:
                 value.text = "N/A"
+
+        # FIX (2026-12-26): KD8CEC 2.0's auxiliary display and its pins. A value
+        # the list doesn't have (firmware from before these fields: 0) is "Data
+        # Not Available", never an error.
+        def EXT_AUX_DISPLAY(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
+            if getEEPROM_SIZE () == MAXEEPROMSIZE:
+                index = self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)
+                value.text = EXT_AUX_DISPLAY_SELECT[index if index < len(EXT_AUX_DISPLAY_SELECT) else 0]
+            else:
+                value.text = "N/A"
+
+        def _tft_pin(self, EEPROMBuffer, memLocation, value):
+            if getEEPROM_SIZE () == MAXEEPROMSIZE:
+                value.text = self.get_string_FromEEPROM (EEPROMBuffer, memLocation,5).strip("\x00 ")
+            else:
+                value.text = "N/A"
+
+        def EXT_TFT_CS(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
+            self._tft_pin(EEPROMBuffer, memLocation, value)
+
+        def EXT_TFT_DC(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
+            self._tft_pin(EEPROMBuffer, memLocation, value)
+
+        def EXT_TFT_SCK(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
+            self._tft_pin(EEPROMBuffer, memLocation, value)
+
+        def EXT_TFT_MOSI(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
+            self._tft_pin(EEPROMBuffer, memLocation, value)
+
+        def EXT_TFT_MISO(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
+            self._tft_pin(EEPROMBuffer, memLocation, value)
+
+        def EXT_TFT_TOUCH_CS(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
+            self._tft_pin(EEPROMBuffer, memLocation, value)
 
         def defaultFunc(self, *args):
                 print ("Command not recognised:", args[0])
@@ -2874,6 +2909,28 @@ class eepromObj:
 
 
 
+
+        # FIX (2026-12-26): reported by the firmware, never written from here
+        def EXT_AUX_DISPLAY(self, SettingName, EEPROMBuffer, EEPROMBufferDirty, memLocation, userSettingValue, _unused, _unused1):
+            pass
+
+        def EXT_TFT_CS(self, SettingName, EEPROMBuffer, EEPROMBufferDirty, memLocation, userSettingValue, _unused, _unused1):
+            pass
+
+        def EXT_TFT_DC(self, SettingName, EEPROMBuffer, EEPROMBufferDirty, memLocation, userSettingValue, _unused, _unused1):
+            pass
+
+        def EXT_TFT_SCK(self, SettingName, EEPROMBuffer, EEPROMBufferDirty, memLocation, userSettingValue, _unused, _unused1):
+            pass
+
+        def EXT_TFT_MOSI(self, SettingName, EEPROMBuffer, EEPROMBufferDirty, memLocation, userSettingValue, _unused, _unused1):
+            pass
+
+        def EXT_TFT_MISO(self, SettingName, EEPROMBuffer, EEPROMBufferDirty, memLocation, userSettingValue, _unused, _unused1):
+            pass
+
+        def EXT_TFT_TOUCH_CS(self, SettingName, EEPROMBuffer, EEPROMBufferDirty, memLocation, userSettingValue, _unused, _unused1):
+            pass
 
         def defaultFunc(self, *args):
             print ("Command not recognised:", args[0])

@@ -47,11 +47,17 @@ EXT_UBITX_BOARD_VERSION_SELECT =    ["Data Not Available","V1","V2","V3","V4","V
 EXT_PROCESSOR_TYPE_SELECT =         ["Data Not Available","Arduino Nano V3","Arduino Nano Every","Arduino Nano 33 IoT","Arduino Nano BLE",
                                         "Arduino RP2040", "Teensy 4.0", "Raspberry Pi Pico"]
 EXT_DISPLAY_TYPE_SELECT =           ["Data Not Available","LCD 16x2 (Parallel)","LCD 16x2 (I2C)","LCD 20x4 (Parallel)", "Dual LCD 16x2 (I2C)",
-                                        "LCD 20x4 (I2C)", "Nextion", "2.8 TFT SPI"]
+                                        "LCD 20x4 (I2C)", "Nextion Protocol", "2.8 TFT SPI"]
+# FIX (2026-12-26): "Nextion Protocol" -- the other end may be a Nextion or uBITX CEC Desktop.
 EXT_FUNCTIONALITY_SET_SELECT =      ["Data Not Available","All Functions","Test Functionality","Suggested for LCD", "For Expanded Nano V3.0/Nextion",
                                     "None - Old Nanos/Nextion", "Suggested for Processors/Newton"]
 
-EXT_SMETER_SELECTION_SELECT =       ["Data Not Available","I2C S-Meter/2nd Nano","On board Sensor","None"]
+EXT_SMETER_SELECTION_SELECT =       ["Data Not Available","I2C S-Meter/2nd Nano","On board Sensor","None","SDR"]
+# FIX (2026-12-26): 4, "SDR" -- KD8CEC 2.0 on the Pico: the S-meter is the SDR's, nothing read on the radio.
+
+# FIX (2026-12-26): KD8CEC 2.0's auxiliary display, beside the main one (EXT_AUX_DISPLAY)
+EXT_AUX_DISPLAY_SELECT =            ["Data Not Available", "None", "2.8 TFT SPI status (ILI9341)"]
+TFT_STATUS_DISPLAY = EXT_AUX_DISPLAY_SELECT[2]
 
 EXT_SERIAL_TYPE_SELECT =            ["Data Not Available", "Tiny SoftwareSerial", "Hardware", "Std SoftwareSerial"]
 

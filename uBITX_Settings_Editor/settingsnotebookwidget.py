@@ -5675,6 +5675,15 @@ class SettingsnotebookWidget(ttk.Frame):
         self.EXT_ENCODER_TYPE_WIDGET.configure(
             style="Normal.TLabel", textvariable=self.EXT_ENCODER_TYPE)
         self.EXT_ENCODER_TYPE_WIDGET.grid(column=1, padx=5, row=6, sticky="w")
+        self.EXT_AUX_DISPLAY_Label = ttk.Label(self.Hardware_Content)
+        self.EXT_AUX_DISPLAY_Label.configure(
+            state="normal", style="Heading4.TLabel", text='Aux. Display:')
+        self.EXT_AUX_DISPLAY_Label.grid(column=0, row=7, sticky="e")
+        self.EXT_AUX_DISPLAY_WIDGET = ttk.Label(self.Hardware_Content)
+        self.EXT_AUX_DISPLAY = tk.StringVar()
+        self.EXT_AUX_DISPLAY_WIDGET.configure(
+            style="Normal.TLabel", textvariable=self.EXT_AUX_DISPLAY)
+        self.EXT_AUX_DISPLAY_WIDGET.grid(column=1, padx=5, row=7, sticky="w")
         self.Outer_Nextion_Frame = ttk.Frame(self.Hardware_Content)
         self.Outer_Nextion_Frame.configure(height=200, width=200)
         self.NEXTION_BAUD_FRAME = ttk.Frame(self.Outer_Nextion_Frame)
@@ -5762,6 +5771,26 @@ class SettingsnotebookWidget(ttk.Frame):
             style="Normal.TLabel", textvariable=self.EXT_SOFTWARESERIAL_RX_PIN)
         self.EXT_SOFTWARESERIAL_RX_PIN_WIDGET.grid(
             column=1, padx="5 0", pady="10 0", row=4, sticky="w")
+        self.EXT_TFT_CS_Label = ttk.Label(self.frame42)
+        self.EXT_TFT_CS_Label.configure(
+            justify="left", style="Heading4.TLabel", text='TFT CS:')
+        self.EXT_TFT_CS_Label.grid(column=0, pady="10 0", row=5, sticky="e")
+        self.EXT_TFT_CS_WIDGET = ttk.Label(self.frame42)
+        self.EXT_TFT_CS = tk.StringVar()
+        self.EXT_TFT_CS_WIDGET.configure(
+            style="Normal.TLabel", textvariable=self.EXT_TFT_CS)
+        self.EXT_TFT_CS_WIDGET.grid(
+            column=1, padx="5 0", pady="10 0", row=5, sticky="w")
+        self.EXT_TFT_MOSI_Label = ttk.Label(self.frame42)
+        self.EXT_TFT_MOSI_Label.configure(
+            justify="left", style="Heading4.TLabel", text='TFT MOSI:')
+        self.EXT_TFT_MOSI_Label.grid(column=0, row=6, sticky="e")
+        self.EXT_TFT_MOSI_WIDGET = ttk.Label(self.frame42)
+        self.EXT_TFT_MOSI = tk.StringVar()
+        self.EXT_TFT_MOSI_WIDGET.configure(
+            style="Normal.TLabel", textvariable=self.EXT_TFT_MOSI)
+        self.EXT_TFT_MOSI_WIDGET.grid(
+            column=1, padx="5 0", row=6, sticky="w")
         self.frame42.grid(column=0, row=0, sticky="n")
         self.frame44 = ttk.Frame(self.Pins_Content_Frame)
         self.frame44.configure(height=200, width=200)
@@ -5819,6 +5848,26 @@ class SettingsnotebookWidget(ttk.Frame):
             style="Normal.TLabel", textvariable=self.EXT_SOFTWARESERIAL_TX_PIN)
         self.EXT_SOFTWARESERIAL_TX_PIN_WIDGET.grid(
             column=1, padx="5 0", pady="10 0", row=4, sticky="w")
+        self.EXT_TFT_DC_Label = ttk.Label(self.frame44)
+        self.EXT_TFT_DC_Label.configure(
+            justify="left", style="Heading4.TLabel", text='TFT D/C:')
+        self.EXT_TFT_DC_Label.grid(column=0, pady="10 0", row=5, sticky="e")
+        self.EXT_TFT_DC_WIDGET = ttk.Label(self.frame44)
+        self.EXT_TFT_DC = tk.StringVar()
+        self.EXT_TFT_DC_WIDGET.configure(
+            style="Normal.TLabel", textvariable=self.EXT_TFT_DC)
+        self.EXT_TFT_DC_WIDGET.grid(
+            column=1, padx="5 0", pady="10 0", row=5, sticky="w")
+        self.EXT_TFT_MISO_Label = ttk.Label(self.frame44)
+        self.EXT_TFT_MISO_Label.configure(
+            justify="left", style="Heading4.TLabel", text='TFT MISO:')
+        self.EXT_TFT_MISO_Label.grid(column=0, row=6, sticky="e")
+        self.EXT_TFT_MISO_WIDGET = ttk.Label(self.frame44)
+        self.EXT_TFT_MISO = tk.StringVar()
+        self.EXT_TFT_MISO_WIDGET.configure(
+            style="Normal.TLabel", textvariable=self.EXT_TFT_MISO)
+        self.EXT_TFT_MISO_WIDGET.grid(
+            column=1, padx="5 0", row=6, sticky="w")
         self.frame44.grid(column=1, padx="100 0", row=0, sticky="n")
         self.frame52 = ttk.Frame(self.Pins_Content_Frame)
         self.frame52.configure(height=200, width=200)
@@ -5863,6 +5912,30 @@ class SettingsnotebookWidget(ttk.Frame):
             style="Normal.TLabel", textvariable=self.EXT_LCD_PIN_D7)
         self.EXT_LCD_PIN_D7_WIDGET.grid(
             column=1, padx="5 0", row=3, sticky="w")
+        self.TFT_Spacer_Label = ttk.Label(self.frame52)
+        self.TFT_Spacer_Label.configure(
+            justify="left", style="Heading4.TLabel", text=' ')
+        self.TFT_Spacer_Label.grid(column=0, pady="10 0", row=4, sticky="e")
+        self.EXT_TFT_SCK_Label = ttk.Label(self.frame52)
+        self.EXT_TFT_SCK_Label.configure(
+            justify="left", style="Heading4.TLabel", text='TFT SCK:')
+        self.EXT_TFT_SCK_Label.grid(column=0, pady="10 0", row=5, sticky="e")
+        self.EXT_TFT_SCK_WIDGET = ttk.Label(self.frame52)
+        self.EXT_TFT_SCK = tk.StringVar()
+        self.EXT_TFT_SCK_WIDGET.configure(
+            style="Normal.TLabel", textvariable=self.EXT_TFT_SCK)
+        self.EXT_TFT_SCK_WIDGET.grid(
+            column=1, padx="5 0", pady="10 0", row=5, sticky="w")
+        self.EXT_TFT_TOUCH_CS_Label = ttk.Label(self.frame52)
+        self.EXT_TFT_TOUCH_CS_Label.configure(
+            justify="left", style="Heading4.TLabel", text='Touch CS:')
+        self.EXT_TFT_TOUCH_CS_Label.grid(column=0, row=6, sticky="e")
+        self.EXT_TFT_TOUCH_CS_WIDGET = ttk.Label(self.frame52)
+        self.EXT_TFT_TOUCH_CS = tk.StringVar()
+        self.EXT_TFT_TOUCH_CS_WIDGET.configure(
+            style="Normal.TLabel", textvariable=self.EXT_TFT_TOUCH_CS)
+        self.EXT_TFT_TOUCH_CS_WIDGET.grid(
+            column=1, padx="5 0", row=6, sticky="w")
         self.frame52.grid(column=2, padx="100 0", row=0, sticky="n")
         self.Pins_Content_Frame.pack(
             expand=True, fill="x", padx=93, side="top")

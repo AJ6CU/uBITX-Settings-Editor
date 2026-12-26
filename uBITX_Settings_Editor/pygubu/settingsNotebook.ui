@@ -9833,6 +9833,29 @@ Factory settings?</property>
                                     </layout>
                                   </object>
                                 </child>
+                                  <child>
+                                    <object class="ttk.Label" id="EXT_AUX_DISPLAY_Label" named="True">
+                                      <property name="style">Heading4.TLabel</property>
+                                      <property name="text" translatable="yes">Aux. Display:</property>
+                                      <layout manager="grid">
+                                        <property name="column">0</property>
+                                        <property name="row">7</property>
+                                        <property name="sticky">e</property>
+                                      </layout>
+                                    </object>
+                                  </child>
+                                  <child>
+                                    <object class="ttk.Label" id="EXT_AUX_DISPLAY_WIDGET" named="True">
+                                      <property name="style">Normal.TLabel</property>
+                                      <property name="textvariable">string:EXT_AUX_DISPLAY</property>
+                                      <layout manager="grid">
+                                        <property name="column">1</property>
+                                        <property name="padx">5</property>
+                                        <property name="row">7</property>
+                                        <property name="sticky">w</property>
+                                      </layout>
+                                    </object>
+                                  </child>
                                 <child>
                                   <object class="ttk.Frame" id="Outer_Nextion_Frame" named="True">
                                     <property name="height">200</property>
@@ -10047,6 +10070,56 @@ Factory settings?</property>
                                         </layout>
                                       </object>
                                     </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_CS_Label" named="True">
+                                        <property name="justify">left</property>
+                                        <property name="style">Heading4.TLabel</property>
+                                        <property name="text" translatable="yes">TFT CS:</property>
+                                        <layout manager="grid">
+                                          <property name="column">0</property>
+                                          <property name="pady">10 0</property>
+                                          <property name="row">5</property>
+                                          <property name="sticky">e</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_CS_WIDGET" named="True">
+                                        <property name="style">Normal.TLabel</property>
+                                        <property name="textvariable">string:EXT_TFT_CS</property>
+                                        <layout manager="grid">
+                                          <property name="column">1</property>
+                                          <property name="padx">5 0</property>
+                                          <property name="pady">10 0</property>
+                                          <property name="row">5</property>
+                                          <property name="sticky">w</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_MOSI_Label" named="True">
+                                        <property name="justify">left</property>
+                                        <property name="style">Heading4.TLabel</property>
+                                        <property name="text" translatable="yes">TFT MOSI:</property>
+                                        <layout manager="grid">
+                                          <property name="column">0</property>
+                                          <property name="row">6</property>
+                                          <property name="sticky">e</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_MOSI_WIDGET" named="True">
+                                        <property name="style">Normal.TLabel</property>
+                                        <property name="textvariable">string:EXT_TFT_MOSI</property>
+                                        <layout manager="grid">
+                                          <property name="column">1</property>
+                                          <property name="padx">5 0</property>
+                                          <property name="row">6</property>
+                                          <property name="sticky">w</property>
+                                        </layout>
+                                      </object>
+                                    </child>
                                   </object>
                                 </child>
                                 <child>
@@ -10183,6 +10256,56 @@ Factory settings?</property>
                                         </layout>
                                       </object>
                                     </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_DC_Label" named="True">
+                                        <property name="justify">left</property>
+                                        <property name="style">Heading4.TLabel</property>
+                                        <property name="text" translatable="yes">TFT D/C:</property>
+                                        <layout manager="grid">
+                                          <property name="column">0</property>
+                                          <property name="pady">10 0</property>
+                                          <property name="row">5</property>
+                                          <property name="sticky">e</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_DC_WIDGET" named="True">
+                                        <property name="style">Normal.TLabel</property>
+                                        <property name="textvariable">string:EXT_TFT_DC</property>
+                                        <layout manager="grid">
+                                          <property name="column">1</property>
+                                          <property name="padx">5 0</property>
+                                          <property name="pady">10 0</property>
+                                          <property name="row">5</property>
+                                          <property name="sticky">w</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_MISO_Label" named="True">
+                                        <property name="justify">left</property>
+                                        <property name="style">Heading4.TLabel</property>
+                                        <property name="text" translatable="yes">TFT MISO:</property>
+                                        <layout manager="grid">
+                                          <property name="column">0</property>
+                                          <property name="row">6</property>
+                                          <property name="sticky">e</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_MISO_WIDGET" named="True">
+                                        <property name="style">Normal.TLabel</property>
+                                        <property name="textvariable">string:EXT_TFT_MISO</property>
+                                        <layout manager="grid">
+                                          <property name="column">1</property>
+                                          <property name="padx">5 0</property>
+                                          <property name="row">6</property>
+                                          <property name="sticky">w</property>
+                                        </layout>
+                                      </object>
+                                    </child>
                                   </object>
                                 </child>
                                 <child>
@@ -10289,6 +10412,69 @@ Factory settings?</property>
                                           <property name="column">1</property>
                                           <property name="padx">5 0</property>
                                           <property name="row">3</property>
+                                          <property name="sticky">w</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="ttk.Label" id="TFT_Spacer_Label" named="True">
+                                        <property name="justify">left</property>
+                                        <property name="style">Heading4.TLabel</property>
+                                        <property name="text" translatable="yes"> </property>
+                                        <layout manager="grid">
+                                          <property name="column">0</property>
+                                          <property name="pady">10 0</property>
+                                          <property name="row">4</property>
+                                          <property name="sticky">e</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_SCK_Label" named="True">
+                                        <property name="justify">left</property>
+                                        <property name="style">Heading4.TLabel</property>
+                                        <property name="text" translatable="yes">TFT SCK:</property>
+                                        <layout manager="grid">
+                                          <property name="column">0</property>
+                                          <property name="pady">10 0</property>
+                                          <property name="row">5</property>
+                                          <property name="sticky">e</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_SCK_WIDGET" named="True">
+                                        <property name="style">Normal.TLabel</property>
+                                        <property name="textvariable">string:EXT_TFT_SCK</property>
+                                        <layout manager="grid">
+                                          <property name="column">1</property>
+                                          <property name="padx">5 0</property>
+                                          <property name="pady">10 0</property>
+                                          <property name="row">5</property>
+                                          <property name="sticky">w</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_TOUCH_CS_Label" named="True">
+                                        <property name="justify">left</property>
+                                        <property name="style">Heading4.TLabel</property>
+                                        <property name="text" translatable="yes">Touch CS:</property>
+                                        <layout manager="grid">
+                                          <property name="column">0</property>
+                                          <property name="row">6</property>
+                                          <property name="sticky">e</property>
+                                        </layout>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="ttk.Label" id="EXT_TFT_TOUCH_CS_WIDGET" named="True">
+                                        <property name="style">Normal.TLabel</property>
+                                        <property name="textvariable">string:EXT_TFT_TOUCH_CS</property>
+                                        <layout manager="grid">
+                                          <property name="column">1</property>
+                                          <property name="padx">5 0</property>
+                                          <property name="row">6</property>
                                           <property name="sticky">w</property>
                                         </layout>
                                       </object>

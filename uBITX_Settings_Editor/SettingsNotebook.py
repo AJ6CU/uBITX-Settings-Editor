@@ -115,7 +115,9 @@ class SettingsNotebook(SettingsnotebookWidget):
             'EXT_ENCODER_TYPE',
             'EXT_ENC_A', 'EXT_ENC_B', 'EXT_FBUTTON', 'EXT_PTT', 'EXT_ANALOG_KEYER', 'EXT_ANALOG_SMETER',
             'EXT_LCD_PIN_RS', 'EXT_LCD_PIN_EN', 'EXT_LCD_PIN_D4', 'EXT_LCD_PIN_D5', 'EXT_LCD_PIN_D6', 'EXT_LCD_PIN_D7',
-            'EXT_SOFTWARESERIAL_RX_PIN', 'EXT_SOFTWARESERIAL_TX_PIN', 'EXT_NEXTIONBAUD', 'EEPROM_SIZE', 'VERSION_ADDRESS'
+            'EXT_SOFTWARESERIAL_RX_PIN', 'EXT_SOFTWARESERIAL_TX_PIN', 'EXT_NEXTIONBAUD', 'EEPROM_SIZE', 'VERSION_ADDRESS',
+            'EXT_AUX_DISPLAY', 'EXT_TFT_CS', 'EXT_TFT_DC', 'EXT_TFT_SCK', 'EXT_TFT_MOSI', 'EXT_TFT_MISO',
+            'EXT_TFT_TOUCH_CS'             # FIX (2026-12-26): KD8CEC 2.0's auxiliary display
              ]
 
     #   this needs to be moved somewhere else too
@@ -1662,6 +1664,14 @@ class SettingsNotebook(SettingsnotebookWidget):
 
 
 
+    # FIX (2026-12-26): KD8CEC 2.0's status TFT
+    TFT_PIN_NAMES = ('EXT_TFT_CS', 'EXT_TFT_DC', 'EXT_TFT_SCK', 'EXT_TFT_MOSI', 'EXT_TFT_MISO', 'EXT_TFT_TOUCH_CS')
+
+    def setTFTPinsState(self, newState):
+        for name in SettingsNotebook.TFT_PIN_NAMES:
+            getattr(self, name + "_Label").configure(state=newState)
+            getattr(self, name + "_WIDGET").configure(state=newState)
+
     def disableNextionBaudFrame(self):
         self.NEXTION_BAUD_FRAME.pack_forget()
 
@@ -1731,7 +1741,7 @@ class SettingsNotebook(SettingsnotebookWidget):
 
         #   toggle between LCD parameters and Nextion, disabling those that are not used
 
-        if (self.EXT_DISPLAY_TYPE.get() == "Nextion") and (getEEPROM_SIZE() != 1024):
+        if (self.EXT_DISPLAY_TYPE.get() == EXT_DISPLAY_TYPE_SELECT[6]) and (getEEPROM_SIZE() != 1024):     # FIX (2026-12-26): "Nextion Protocol"
             self.setLCDPinsState('disabled')       #only want to disable LCP Pins if we have a 2k EEPROM with a Nextion
             self.enableNextionBaudFrame()
         else:
@@ -1743,6 +1753,9 @@ class SettingsNotebook(SettingsnotebookWidget):
             self.setSoftwareSerialPinsState('disabled')
         else:
             self.setSoftwareSerialPinsState('enabled')
+
+        # FIX (2026-12-26): the status TFT's pins, greyed when there is none
+        self.setTFTPinsState('enabled' if self.EXT_AUX_DISPLAY.get() == TFT_STATUS_DISPLAY else 'disabled')
 
 
         # Set maximum available bytes
