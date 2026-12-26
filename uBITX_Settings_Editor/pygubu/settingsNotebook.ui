@@ -8626,6 +8626,135 @@ Factory settings?</property>
                             </layout>
                           </object>
                         </child>
+                        <child>
+                          <object class="ttk.Label" id="CW_SIDETONE_FACTORY_ROW_LABEL" named="True">
+                            <property name="style">Normal.TLabel</property>
+                            <property name="text" translatable="yes">CW Sidetone</property>
+                            <layout manager="grid">
+                              <property name="column">1</property>
+                              <property name="padx">25 0</property>
+                              <property name="pady">15 0</property>
+                              <property name="row">8</property>
+                              <property name="sticky">w</property>
+                            </layout>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="ttk.Label" id="CW_SIDETONE_FACTORY_ROW_VALUE" named="True">
+                            <property name="style">Normal.TLabel</property>
+                            <property name="textvariable">string:CW_SIDETONE</property>
+                            <layout manager="grid">
+                              <property name="column">3</property>
+                              <property name="pady">15 0</property>
+                              <property name="row">8</property>
+                              <property name="sticky">e</property>
+                            </layout>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="ttk.Button" id="CW_SIDETONE_COPY_BUTTON" named="True">
+                            <property name="command" type="command" cbtype="simple">Reset_CW_Sidetone_To_Factory</property>
+                            <property name="style">Normal.TButton</property>
+                            <property name="width">10</property>
+                            <layout manager="grid">
+                              <property name="column">4</property>
+                              <property name="padx">0 5</property>
+                              <property name="pady">15 0</property>
+                              <property name="row">8</property>
+                              <property name="sticky">w</property>
+                            </layout>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="ttk.Button" id="CW_SIDETONE_COPY_FACTORY_BUTTON" named="True">
+                            <property name="command" type="command" cbtype="simple">Copy_CW_Sidetone_Over_Factory_Value</property>
+                            <property name="style">Normal.TButton</property>
+                            <property name="width">10</property>
+                            <layout manager="grid">
+                              <property name="column">5</property>
+                              <property name="padx">0 5</property>
+                              <property name="pady">15 0</property>
+                              <property name="row">8</property>
+                              <property name="sticky">w</property>
+                            </layout>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="ttk.Label" id="FACTORY_VALUES_CW_SIDETONE_LABEL" named="True">
+                            <property name="style">Heading4.TLabel</property>
+                            <property name="textvariable">string:FACTORY_VALUES_CW_SIDETONE</property>
+                            <layout manager="grid">
+                              <property name="column">6</property>
+                              <property name="padx">0 5</property>
+                              <property name="pady">15 0</property>
+                              <property name="row">8</property>
+                              <property name="sticky">w</property>
+                            </layout>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="ttk.Label" id="CW_SPEED_FACTORY_ROW_LABEL" named="True">
+                            <property name="style">Normal.TLabel</property>
+                            <property name="text" translatable="yes">CW Speed (WPM)</property>
+                            <layout manager="grid">
+                              <property name="column">1</property>
+                              <property name="padx">25 0</property>
+                              <property name="row">9</property>
+                              <property name="sticky">w</property>
+                            </layout>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="ttk.Label" id="CW_SPEED_FACTORY_ROW_VALUE" named="True">
+                            <property name="style">Normal.TLabel</property>
+                            <property name="textvariable">string:CW_SPEED_WPM</property>
+                            <layout manager="grid">
+                              <property name="column">3</property>
+                              <property name="row">9</property>
+                              <property name="sticky">e</property>
+                            </layout>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="ttk.Button" id="CW_SPEED_COPY_BUTTON" named="True">
+                            <property name="command" type="command" cbtype="simple">Reset_CW_Speed_To_Factory</property>
+                            <property name="style">Normal.TButton</property>
+                            <property name="width">10</property>
+                            <layout manager="grid">
+                              <property name="column">4</property>
+                              <property name="padx">0 5</property>
+                              <property name="pady">2</property>
+                              <property name="row">9</property>
+                              <property name="sticky">w</property>
+                            </layout>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="ttk.Button" id="CW_SPEED_COPY_FACTORY_BUTTON" named="True">
+                            <property name="command" type="command" cbtype="simple">Copy_CW_Speed_Over_Factory_Value</property>
+                            <property name="style">Normal.TButton</property>
+                            <property name="width">10</property>
+                            <layout manager="grid">
+                              <property name="column">5</property>
+                              <property name="padx">0 5</property>
+                              <property name="pady">2</property>
+                              <property name="row">9</property>
+                              <property name="sticky">w</property>
+                            </layout>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="ttk.Label" id="FACTORY_VALUES_CW_SPEED_LABEL" named="True">
+                            <property name="style">Heading4.TLabel</property>
+                            <property name="textvariable">string:FACTORY_VALUES_CW_SPEED</property>
+                            <layout manager="grid">
+                              <property name="column">6</property>
+                              <property name="padx">0 5</property>
+                              <property name="row">9</property>
+                              <property name="sticky">w</property>
+                            </layout>
+                          </object>
+                        </child>
                       </object>
                     </child>
                     <child>

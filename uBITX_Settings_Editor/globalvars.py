@@ -65,6 +65,9 @@ EXT_EEPROM_TYPE_SELECT =            ["Data Not Available", "On Processor", "Exte
 
 EXT_ENCODER_TYPE_SELECT =            ["Data Not Available", "Analog", "Digital"]
 
+# FIX (2026-12-26): a factory CW sidetone or speed the firmware wouldn't accept
+FACTORY_NOT_SET = "not set"
+
 MONTH3CHARS = ["Data Not Available", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ]
 
 

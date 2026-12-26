@@ -115,14 +115,21 @@ class eepromObj:
         def FACTORY_VALUES_VFO_B(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
             value.text = str(self.get_uint32_FromEEPROM(EEPROMBuffer, memLocation))
 
+        # FIX (2026-12-26): "not set" outside what the firmware accepts (sidetone
+        # 100-2000 Hz, dot length 10-1000 ms -- ubitx_20.ino), instead of whatever
+        # a blank or old EEPROM held (4294967295 Hz, 5 WPM).
         def FACTORY_VALUES_CW_SIDETONE(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
-            value.text = str(self.get_uint32_FromEEPROM(EEPROMBuffer, memLocation))
+            tone = self.get_uint32_FromEEPROM(EEPROMBuffer, memLocation)
+            value.text = str(tone) if 100 <= tone <= 2000 else FACTORY_NOT_SET
 
         def FACTORY_VALUES_CW_SPEED (self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
-            if self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation) != 0:
-                value.text = str(round(1200/self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)))
-            else:
+            dot = self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation) + (self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation+1) << 8)
+            if dot == 0:
                 value.text = DEFAULTCWSPEED
+            elif 10 <= dot <= 1000:
+                value.text = str(round(1200/dot))
+            else:
+                value.text = FACTORY_NOT_SET
 
     #         #***********************************
     #         #   RADIO CALIBRATION SETTINGS
@@ -1610,10 +1617,15 @@ class eepromObj:
         def FACTORY_VALUES_VFO_B(self, SettingName, EEPROMBuffer, EEPROMBufferDirty, memLocation, userSettingValue, _unused, _unused1):
             self.set_unit32_InEEPROMBuffer(EEPROMBuffer, EEPROMBufferDirty, memLocation, int(userSettingValue))
 
+        # FIX (2026-12-26): "not set" leaves the bytes as they are
         def FACTORY_VALUES_CW_SIDETONE(self, SettingName, EEPROMBuffer, EEPROMBufferDirty, memLocation, userSettingValue, _unused, _unused1):
+            if userSettingValue in (None, "", FACTORY_NOT_SET):
+                return
             self.set_unit32_InEEPROMBuffer(EEPROMBuffer, EEPROMBufferDirty, memLocation, int(userSettingValue))
 
         def FACTORY_VALUES_CW_SPEED(self, SettingName, EEPROMBuffer, EEPROMBufferDirty, memLocation, userSettingValue, _unused, _unused1):
+            if userSettingValue in (None, "", FACTORY_NOT_SET):
+                return
             self.set_unit16_InEEPROMBuffer(EEPROMBuffer, EEPROMBufferDirty, memLocation, round(1200/int(userSettingValue)))
 
     #         #***********************************

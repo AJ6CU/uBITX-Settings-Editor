@@ -41,6 +41,11 @@ class SettingsNotebook(SettingsnotebookWidget):
         self.USB_CAL_COPY_BUTTON.configure(image=self.my_image_left_arrow)
         self.USB_CAL_COPY_FACTORY_BUTTON.configure(image=self.my_image_right_arrow)
 
+        # FIX (2026-12-26): CW sidetone and speed, the same arrows
+        for key in ("CW_SIDETONE", "CW_SPEED"):
+            getattr(self, key + "_COPY_BUTTON").configure(image=self.my_image_left_arrow)
+            getattr(self, key + "_COPY_FACTORY_BUTTON").configure(image=self.my_image_right_arrow)
+
         #   Initialize maximum available bytes to 0
         self.CW_AUTO_BYTES_USED.set('0')
 
@@ -1214,6 +1219,27 @@ class SettingsNotebook(SettingsnotebookWidget):
     def Copy_SSB_BFO_Over_Factory_Value(self):
         self.FACTORY_VALUES_USB_CAL.set(self.USB_CAL.get())
 
+    # FIX (2026-12-26): CW SIDETONE AND SPEED, like the master calibration and
+    # SSB BFO: <- puts the factory value back, -> (with factory updates
+    # enabled) copies the current one over it. The firmware fills the factory
+    # copy once, on the first boot of a blank EEPROM -- on a freshly flashed
+    # Pico, before any restore, so from blank flash -- and nothing else ever
+    # wrote it. A factory value the firmware wouldn't accept shows "not set"
+    # and isn't copied back.
+    def Reset_CW_Sidetone_To_Factory(self):
+        if self.FACTORY_VALUES_CW_SIDETONE.get() != FACTORY_NOT_SET:
+            self.CW_SIDETONE.set(self.FACTORY_VALUES_CW_SIDETONE.get())
+
+    def Copy_CW_Sidetone_Over_Factory_Value(self):
+        self.FACTORY_VALUES_CW_SIDETONE.set(self.CW_SIDETONE.get())
+
+    def Reset_CW_Speed_To_Factory(self):
+        if self.FACTORY_VALUES_CW_SPEED.get() != FACTORY_NOT_SET:
+            self.CW_SPEED_WPM.set(self.FACTORY_VALUES_CW_SPEED.get())
+
+    def Copy_CW_Speed_Over_Factory_Value(self):
+        self.FACTORY_VALUES_CW_SPEED.set(self.CW_SPEED_WPM.get())
+
     def toggleExtendedChannels(self):
         if self.toggleExtendedChannelsCheckBox.get() == "1":
             self.Extended_Channel_Frame.pack(anchor="w", side="top")
@@ -1239,9 +1265,13 @@ class SettingsNotebook(SettingsnotebookWidget):
             else:
                 self.MASTER_CAL_COPY_FACTORY_BUTTON.configure(state="normal")
                 self.USB_CAL_COPY_FACTORY_BUTTON.configure(state="normal")
+                self.CW_SIDETONE_COPY_FACTORY_BUTTON.configure(state="normal")     # FIX (2026-12-26)
+                self.CW_SPEED_COPY_FACTORY_BUTTON.configure(state="normal")
         else:
             self.MASTER_CAL_COPY_FACTORY_BUTTON.configure(state="disabled")
             self.USB_CAL_COPY_FACTORY_BUTTON.configure(state="disabled")
+            self.CW_SIDETONE_COPY_FACTORY_BUTTON.configure(state="disabled")      # FIX (2026-12-26)
+            self.CW_SPEED_COPY_FACTORY_BUTTON.configure(state="disabled")
 
 
 
@@ -1590,6 +1620,11 @@ class SettingsNotebook(SettingsnotebookWidget):
         tooltip.create(self.MASTER_CAL_COPY_BUTTON,"Click to copy the Factory Recovery value for the Master CAL to the current Master CAL setting")
         tooltip.create(self.MASTER_CAL_COPY_FACTORY_BUTTON,"Click to copy the existing Master CAL value over the Factory Recovery value")
         tooltip.create(self.USB_CAL_COPY_BUTTON,"Click to copy the Factory Recovery value for the BFO to the current BFO setting")
+        # FIX (2026-12-26)
+        tooltip.create(self.CW_SIDETONE_COPY_BUTTON,"Click to reset the CW sidetone to the Factory Recovery value")
+        tooltip.create(self.CW_SIDETONE_COPY_FACTORY_BUTTON,"Click to copy the existing CW sidetone over the Factory Recovery value")
+        tooltip.create(self.CW_SPEED_COPY_BUTTON,"Click to reset the CW speed to the Factory Recovery value")
+        tooltip.create(self.CW_SPEED_COPY_FACTORY_BUTTON,"Click to copy the existing CW speed over the Factory Recovery value")
         tooltip.create(self.USB_CAL_COPY_FACTORY_BUTTON,"Click to copy the existing BFO value over the Factory Recovery value.")
         tooltip.create(self.FACTORY_VALUES_MASTER_CAL_LABEL,"Current Master Cal setting stored in the Factory Recovery section.")
         tooltip.create(self.FACTORY_VALUES_USB_CAL_LABEL,"Current BFO setting stored in the Factory Recovery section.")
