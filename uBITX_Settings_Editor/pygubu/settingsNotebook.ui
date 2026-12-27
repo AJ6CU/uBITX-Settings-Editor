@@ -10754,13 +10754,13 @@ Factory settings?</property>
                             <object class="ttk.Label" id="VFO_STALE_NOTE_LABEL" named="True">
                               <property name="justify">left</property>
                               <property name="style">Normal.TLabel</property>
-                              <property name="text" translatable="yes">This radio doesn&apos;t save its VFOs: these are from its last settings save and may be out of date. uBITX CEC Desktop keeps the current VFOs.</property>
+                              <property name="text" translatable="yes">This radio doesn&apos;t save its VFOs or band frequencies: these are from its last settings save and may be out of date. uBITX CEC Desktop keeps the current ones.</property>
                               <property name="wraplength">420</property>
                               <layout manager="grid">
                                 <property name="column">0</property>
                                 <property name="columnspan">5</property>
-                                <property name="pady">6 0</property>
-                                <property name="row">8</property>
+                                <property name="pady">10 0</property>
+                                <property name="row">18</property>
                                 <property name="sticky">w</property>
                               </layout>
                             </object>

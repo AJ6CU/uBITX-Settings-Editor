@@ -63,4 +63,13 @@ def _():
     assert 'id="VFO_STALE_NOTE_LABEL"' in ui
     ET.fromstring(ui)
 
+@case("below the band list (rows 8-17), not on top of it")
+def _():
+    import re
+    w = read("settingsnotebookwidget.py")
+    m = re.search(r"self\.VFO_STALE_NOTE_LABEL\.grid\(\s*column=0, columnspan=5, pady=\"[^\"]*\", row=(\d+)", w)
+    assert m and int(m.group(1)) > 17, m and m.group(1)
+    rows = [int(r) for r in re.findall(r"HAM_BAND_FREQS\d+_WIDGET\.grid\(\s*column=\d+[^)]*row=(\d+)", w)]
+    assert rows and max(rows) < int(m.group(1)), rows
+
 print("\n".join(out)); print(f"{sum(o.startswith('PASS') for o in out)} of {len(out)} passed")
