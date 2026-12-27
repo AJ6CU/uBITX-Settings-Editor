@@ -10750,6 +10750,21 @@ Factory settings?</property>
                                 </layout>
                               </object>
                             </child>
+                          <child>
+                            <object class="ttk.Label" id="VFO_STALE_NOTE_LABEL" named="True">
+                              <property name="justify">left</property>
+                              <property name="style">Normal.TLabel</property>
+                              <property name="text" translatable="yes">This radio doesn&apos;t save its VFOs: these are from its last settings save and may be out of date. uBITX CEC Desktop keeps the current VFOs.</property>
+                              <property name="wraplength">420</property>
+                              <layout manager="grid">
+                                <property name="column">0</property>
+                                <property name="columnspan">5</property>
+                                <property name="pady">6 0</property>
+                                <property name="row">8</property>
+                                <property name="sticky">w</property>
+                              </layout>
+                            </object>
+                          </child>
                             <child>
                               <object class="ttk.Label" id="HAM_BAND_FREQS1_Label" named="True">
                                 <property name="style">Heading4.TLabel</property>

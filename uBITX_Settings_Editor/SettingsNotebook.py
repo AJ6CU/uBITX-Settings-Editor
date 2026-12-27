@@ -46,6 +46,8 @@ class SettingsNotebook(SettingsnotebookWidget):
             getattr(self, key + "_COPY_BUTTON").configure(image=self.my_image_left_arrow)
             getattr(self, key + "_COPY_FACTORY_BUTTON").configure(image=self.my_image_right_arrow)
 
+        self.VFO_STALE_NOTE_LABEL.grid_remove()        # FIX (2026-12-26): until a flash build is read
+
         #   Initialize maximum available bytes to 0
         self.CW_AUTO_BYTES_USED.set('0')
 
@@ -1702,6 +1704,11 @@ class SettingsNotebook(SettingsnotebookWidget):
     # FIX (2026-12-26): KD8CEC 2.0's status TFT
     TFT_PIN_NAMES = ('EXT_TFT_CS', 'EXT_TFT_DC', 'EXT_TFT_SCK', 'EXT_TFT_MOSI', 'EXT_TFT_MISO', 'EXT_TFT_TOUCH_CS')
 
+    def vfosNotSavedByRadio(self):
+        """FIX (2026-12-26): a Pico with its settings "On Processor" -- KD8CEC 2.0's flash build."""
+        return (self.EXT_PROCESSOR_TYPE.get() == EXT_PROCESSOR_TYPE_SELECT[7]
+                and self.EXT_EEPROM_TYPE.get() == EXT_EEPROM_TYPE_SELECT[1])
+
     def setTFTPinsState(self, newState):
         for name in SettingsNotebook.TFT_PIN_NAMES:
             getattr(self, name + "_Label").configure(state=newState)
@@ -1791,6 +1798,13 @@ class SettingsNotebook(SettingsnotebookWidget):
 
         # FIX (2026-12-26): the status TFT's pins, greyed when there is none
         self.setTFTPinsState('enabled' if self.EXT_AUX_DISPLAY.get() == TFT_STATUS_DISPLAY else 'disabled')
+
+        # FIX (2026-12-26): KD8CEC 2.0's flash build on the Pico doesn't save its VFOs (the app
+        # keeps them), so the ones read here are from its last settings save. Said under them.
+        if self.vfosNotSavedByRadio():
+            self.VFO_STALE_NOTE_LABEL.grid()
+        else:
+            self.VFO_STALE_NOTE_LABEL.grid_remove()
 
 
         # Set maximum available bytes

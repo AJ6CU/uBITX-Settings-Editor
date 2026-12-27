@@ -6058,6 +6058,13 @@ class SettingsnotebookWidget(ttk.Frame):
             pady="0 3",
             row=7,
             sticky="w")
+        # FIX (2026-12-26): shown only for KD8CEC 2.0's flash build -- see SettingsNotebook.setNotebook
+        self.VFO_STALE_NOTE_LABEL = ttk.Label(self.System_Info_VFO_Frame)
+        self.VFO_STALE_NOTE_LABEL.configure(
+            justify="left", style="Normal.TLabel", wraplength=420,
+            text="This radio doesn't save its VFOs: these are from its last settings save and may be out of date. uBITX CEC Desktop keeps the current VFOs.")
+        self.VFO_STALE_NOTE_LABEL.grid(
+            column=0, columnspan=5, pady="6 0", row=8, sticky="w")
         self.HAM_BAND_FREQS1_Label = ttk.Label(self.System_Info_VFO_Frame)
         self.HAM_BAND_FREQS1_Label.configure(
             style="Heading4.TLabel", text='Band 1:')
