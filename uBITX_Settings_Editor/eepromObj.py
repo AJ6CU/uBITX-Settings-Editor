@@ -1295,7 +1295,10 @@ class eepromObj:
 
         def EXT_UBITX_BOARD_VERSION(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
             if getEEPROM_SIZE () == MAXEEPROMSIZE:
-                value.text = EXT_UBITX_BOARD_VERSION_SELECT[self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)]
+                # FIX (2026-12-30): a value this list doesn't have yet (newer firmware --
+                # the Nano R4 is processor 8) is shown as unknown, not an error
+                index = self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)
+                value.text = EXT_UBITX_BOARD_VERSION_SELECT[index] if index < len(EXT_UBITX_BOARD_VERSION_SELECT) else f"Unknown ({index})"
             else:
                 value.text = "N/A"
 
@@ -1336,19 +1339,28 @@ class eepromObj:
 
         def EXT_PROCESSOR_TYPE(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
             if getEEPROM_SIZE () == MAXEEPROMSIZE:
-                value.text = EXT_PROCESSOR_TYPE_SELECT[self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)]
+                # FIX (2026-12-30): a value this list doesn't have yet (newer firmware --
+                # the Nano R4 is processor 8) is shown as unknown, not an error
+                index = self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)
+                value.text = EXT_PROCESSOR_TYPE_SELECT[index] if index < len(EXT_PROCESSOR_TYPE_SELECT) else f"Unknown ({index})"
             else:
                 value.text = "N/A"
 
         def EXT_DISPLAY_TYPE(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
             if getEEPROM_SIZE () == MAXEEPROMSIZE:
-                value.text = EXT_DISPLAY_TYPE_SELECT[self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)]
+                # FIX (2026-12-30): a value this list doesn't have yet (newer firmware --
+                # the Nano R4 is processor 8) is shown as unknown, not an error
+                index = self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)
+                value.text = EXT_DISPLAY_TYPE_SELECT[index] if index < len(EXT_DISPLAY_TYPE_SELECT) else f"Unknown ({index})"
             else:
                 value.text = "N/A"
 
         def EXT_FUNCTIONALITY_SET(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
             if getEEPROM_SIZE () == MAXEEPROMSIZE:
-                value.text = EXT_FUNCTIONALITY_SET_SELECT[self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)]
+                # FIX (2026-12-30): a value this list doesn't have yet (newer firmware --
+                # the Nano R4 is processor 8) is shown as unknown, not an error
+                index = self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)
+                value.text = EXT_FUNCTIONALITY_SET_SELECT[index] if index < len(EXT_FUNCTIONALITY_SET_SELECT) else f"Unknown ({index})"
             else:
                 value.text = "N/A"
 
@@ -1361,19 +1373,28 @@ class eepromObj:
 
         def EXT_SERIAL_TYPE(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
             if getEEPROM_SIZE () == MAXEEPROMSIZE:
-                value.text = EXT_SERIAL_TYPE_SELECT[self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)]
+                # FIX (2026-12-30): a value this list doesn't have yet (newer firmware --
+                # the Nano R4 is processor 8) is shown as unknown, not an error
+                index = self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)
+                value.text = EXT_SERIAL_TYPE_SELECT[index] if index < len(EXT_SERIAL_TYPE_SELECT) else f"Unknown ({index})"
             else:
                 value.text = "N/A"
 
         def EXT_EEPROM_TYPE(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
             if getEEPROM_SIZE () == MAXEEPROMSIZE:
-                value.text = EXT_EEPROM_TYPE_SELECT[self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)]
+                # FIX (2026-12-30): a value this list doesn't have yet (newer firmware --
+                # the Nano R4 is processor 8) is shown as unknown, not an error
+                index = self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)
+                value.text = EXT_EEPROM_TYPE_SELECT[index] if index < len(EXT_EEPROM_TYPE_SELECT) else f"Unknown ({index})"
             else:
                 value.text = "N/A"
 
         def EXT_ENCODER_TYPE(self, SettingName, EEPROMBuffer, memLocation, value, _unused, _unused1):
             if getEEPROM_SIZE () == MAXEEPROMSIZE:
-                value.text = EXT_ENCODER_TYPE_SELECT[self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)]
+                # FIX (2026-12-30): a value this list doesn't have yet (newer firmware --
+                # the Nano R4 is processor 8) is shown as unknown, not an error
+                index = self.get_uint8_FromEEPROM(EEPROMBuffer, memLocation)
+                value.text = EXT_ENCODER_TYPE_SELECT[index] if index < len(EXT_ENCODER_TYPE_SELECT) else f"Unknown ({index})"
             else:
                 value.text = "N/A"
 

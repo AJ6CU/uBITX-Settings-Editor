@@ -8,7 +8,7 @@ SCK, MOSI, MISO and touch CS, 5 bytes each (the firmware's ubitx_eemap.h).
 
 Runs without Tk: the getters are lifted out of eepromObj.py with ast.
 """
-import os, ast, textwrap, re
+import os, ast, textwrap, re, functools
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,6 +36,7 @@ FIELDS = {"EXT_AUX_DISPLAY": (1150, 1), "EXT_TFT_CS": (1151, 5), "EXT_TFT_DC": (
           "EXT_TFT_SCK": (1161, 5), "EXT_TFT_MOSI": (1166, 5), "EXT_TFT_MISO": (1171, 5),
           "EXT_TFT_TOUCH_CS": (1176, 5)}
 
+@functools.lru_cache(maxsize=None)    # parsing eepromObj.py takes seconds; once per size
 def getters(size=2048):
     src = read("eepromObj.py")
     tree = ast.parse(src)
@@ -81,6 +82,24 @@ def _():
     assert decode("EXT_AUX_DISPLAY", [0]) == "Data Not Available"
     assert decode("EXT_AUX_DISPLAY", [0xFF]) == "Data Not Available"
     assert decode("EXT_AUX_DISPLAY", [2], size=1024) == "N/A"
+
+@case("aux display: 3 and 4 are the status LCD, 16x2 and 20x4 (2.0 0011, 2026-12-30)")
+def _():
+    assert decode("EXT_AUX_DISPLAY", [3]) == "LCD 16x2 status (I2C)"
+    assert decode("EXT_AUX_DISPLAY", [4]) == "LCD 20x4 status (I2C)"
+
+@case("processor: 8 is the Nano R4; a value past the list is Unknown (n), not an error (the station, 2026-12-30)")
+def _():
+    # The Nano R4 build wrote 8 and the editor stopped with an IndexError on reading.
+    for name, at in (("EXT_PROCESSOR_TYPE", 1065), ("EXT_UBITX_BOARD_VERSION", 1064),
+                     ("EXT_DISPLAY_TYPE", 1066), ("EXT_SERIAL_TYPE", 1069)):
+        v = Value(); buf = bytearray(2048); buf[at] = 8 if name == "EXT_PROCESSOR_TYPE" else 0xFE
+        getters().get(name, name, buf, at, v, None, None)
+        want = "Arduino Nano R4" if name == "EXT_PROCESSOR_TYPE" else "Unknown (254)"
+        assert v.text == want, (name, v.text)
+    v = Value(); buf = bytearray(2048); buf[1065] = 9
+    getters().get("EXT_PROCESSOR_TYPE", "EXT_PROCESSOR_TYPE", buf, 1065, v, None, None)
+    assert v.text == "Unknown (9)", v.text
 
 @case("TFT pins: the pin as written, padding dropped; blank when none, or older firmware")
 def _():
